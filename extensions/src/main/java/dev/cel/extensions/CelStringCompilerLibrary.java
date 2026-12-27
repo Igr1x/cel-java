@@ -99,6 +99,14 @@ public final class CelStringCompilerLibrary
                     + " returned (string length or custom).",
                 SimpleType.INT,
                 ImmutableList.of(SimpleType.STRING, SimpleType.STRING, SimpleType.INT)))),
+    LOWER(
+        CelFunctionDecl.newFunctionDeclaration(
+            "lower",
+            CelOverloadDecl.newMemberOverload(
+                "string_lower",
+                "Converts the string to lowercase using locale-independent Unicode case mapping.",
+                SimpleType.STRING,
+                SimpleType.STRING))),
     LOWER_ASCII(
         CelFunctionDecl.newFunctionDeclaration(
             "lowerAscii",
@@ -185,6 +193,14 @@ public final class CelStringCompilerLibrary
                 "Returns a new string which removes the leading and trailing whitespace in the"
                     + " target string. The trim function uses the Unicode definition of whitespace"
                     + " which does not include the zero-width spaces. ",
+                SimpleType.STRING,
+                SimpleType.STRING))),
+    UPPER(
+        CelFunctionDecl.newFunctionDeclaration(
+            "upper",
+            CelOverloadDecl.newMemberOverload(
+                "string_upper",
+                "Converts the string to uppercase using locale-independent Unicode case mapping.",
                 SimpleType.STRING,
                 SimpleType.STRING))),
     UPPER_ASCII(

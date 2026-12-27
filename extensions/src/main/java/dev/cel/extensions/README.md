@@ -510,6 +510,17 @@ Examples:
     'hello mellow'.lastIndexOf('ello', 6)  // returns 1
     'hello mellow'.lastIndexOf('ello', -1) // error
 
+### Lower
+
+Converts a string to lowercase using locale-independent Unicode case mapping.
+
+    <string>.lower() -> <string>
+
+Examples
+
+    'ПрИвЕт'.lower()  // returns 'привет'
+    'TacoCÆt'.lower() // returns 'tacocæt'
+
 ### LowerAscii
 
 Returns a new string where all ASCII characters are lower-cased.
@@ -624,6 +635,18 @@ https://en.wikipedia.org/wiki/Whitespace_character#Unicode
 Examples:
 
     '  \ttrim\n    '.trim() // returns 'trim'
+
+### Upper
+
+Converts a string to uppercase using locale-independent Unicode case mapping.
+Some characters expand into multiple characters.
+
+    <string>.upper() -> <string>
+
+Examples
+
+    'ПрИвЕт'.upper() // returns 'ПРИВЕТ'
+    'Straße'.upper() // returns 'STRASSE'
 
 ### UpperAscii
 

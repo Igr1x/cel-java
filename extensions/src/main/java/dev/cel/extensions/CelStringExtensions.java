@@ -39,6 +39,7 @@ public final class CelStringExtensions
     LAST_INDEX_OF(
         CelStringCompilerLibrary.Function.LAST_INDEX_OF,
         CelStringRuntimeLibrary.Function.LAST_INDEX_OF),
+    LOWER(CelStringCompilerLibrary.Function.LOWER, CelStringRuntimeLibrary.Function.LOWER),
     LOWER_ASCII(
         CelStringCompilerLibrary.Function.LOWER_ASCII,
         CelStringRuntimeLibrary.Function.LOWER_ASCII),
@@ -49,6 +50,7 @@ public final class CelStringExtensions
     SUBSTRING(
         CelStringCompilerLibrary.Function.SUBSTRING, CelStringRuntimeLibrary.Function.SUBSTRING),
     TRIM(CelStringCompilerLibrary.Function.TRIM, CelStringRuntimeLibrary.Function.TRIM),
+    UPPER(CelStringCompilerLibrary.Function.UPPER, CelStringRuntimeLibrary.Function.UPPER),
     UPPER_ASCII(
         CelStringCompilerLibrary.Function.UPPER_ASCII,
         CelStringRuntimeLibrary.Function.UPPER_ASCII);

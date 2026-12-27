@@ -82,6 +82,7 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
             "indexOf",
             "join",
             "lastIndexOf",
+            "lower",
             "lowerAscii",
             "replace",
             "reverse",
@@ -89,6 +90,7 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
             "strings.quote",
             "substring",
             "trim",
+            "upper",
             "upperAscii");
     assertThat(library.version(0).macros()).isEmpty();
   }
@@ -108,6 +110,17 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
       throws Exception {
     Object evaluatedResult =
         eval("s.substring(beginIndex)", ImmutableMap.of("s", string, "beginIndex", beginIndex));
+
+    assertThat(evaluatedResult).isEqualTo(expectedResult);
+  }
+
+  @Test
+  @TestParameters("{string: '', expectedResult: ''}")
+  @TestParameters("{string: 'HeLLo, МИР! 😁', expectedResult: 'hello, мир! 😁'}")
+  @TestParameters("{string: 'ΟΣ', expectedResult: 'ος'}")
+  @TestParameters("{string: 'İ', expectedResult: 'i\u0307'}")
+  public void lower_success(String string, String expectedResult) throws Exception {
+    Object evaluatedResult = eval("s.lower()", ImmutableMap.of("s", string));
 
     assertThat(evaluatedResult).isEqualTo(expectedResult);
   }
@@ -1330,6 +1343,16 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
 
   @Test
   @TestParameters("{string: '', expectedResult: ''}")
+  @TestParameters("{string: 'HeLLo, мир! 😁', expectedResult: 'HELLO, МИР! 😁'}")
+  @TestParameters("{string: 'Straße', expectedResult: 'STRASSE'}")
+  public void upper_success(String string, String expectedResult) throws Exception {
+    Object evaluatedResult = eval("s.upper()", ImmutableMap.of("s", string));
+
+    assertThat(evaluatedResult).isEqualTo(expectedResult);
+  }
+
+  @Test
+  @TestParameters("{string: '', expectedResult: ''}")
   @TestParameters("{string: 'hello world', expectedResult: 'HELLO WORLD'}")
   @TestParameters("{string: 'HELLO WORLD', expectedResult: 'HELLO WORLD'}")
   @TestParameters("{string: 'HeLlO wOrLd', expectedResult: 'HELLO WORLD'}")
@@ -1355,6 +1378,18 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
     Object evaluatedResult = eval("s.upperAscii()", ImmutableMap.of("s", string));
 
     assertThat(evaluatedResult).isEqualTo(expectedResult);
+  }
+
+  @Test
+  public void caseConversion_localeIndependent() throws Exception {
+    Locale originalLocale = Locale.getDefault();
+    try {
+      Locale.setDefault(Locale.forLanguageTag("tr-TR"));
+      assertThat(eval("'I'.lower()")).isEqualTo("i");
+      assertThat(eval("'i'.upper()")).isEqualTo("I");
+    } finally {
+      Locale.setDefault(originalLocale);
+    }
   }
 
   @Test
@@ -1917,6 +1952,9 @@ public final class CelStringExtensionsTest extends CelExtensionTestBase {
     Object result = celLiteRuntime.createProgram(ast).eval();
 
     assertThat(result).isEqualTo("hello");
+
+    CelAbstractSyntaxTree unicodeAst = celCompiler.compile("'Straße'.upper().lower()").getAst();
+    assertThat(celLiteRuntime.createProgram(unicodeAst).eval()).isEqualTo("strasse");
   }
 
   @Test

@@ -58,7 +58,7 @@ import java.util.Set;
 @Immutable
 public final class CelStringRuntimeLibrary implements CelLiteRuntimeLibrary {
 
-  // ROOT is equivalent to US locale. Formatting should be machine-oriented, not UI-oriented.
+  // Keep formatting and case conversion independent of the system locale.
   private static final Locale DEFAULT_LOCALE = Locale.ROOT;
 
   // TODO: Make max precision limit configurable via CelStringExtensions options.
@@ -115,6 +115,11 @@ public final class CelStringRuntimeLibrary implements CelLiteRuntimeLibrary {
                 "string_last_index_of_string_int",
                 ImmutableList.of(String.class, String.class, Long.class),
                 CelStringRuntimeLibrary::lastIndexOf))),
+    LOWER(
+        "lower",
+        ImmutableSet.of(
+            CelFunctionBinding.from(
+                "string_lower", String.class, s -> s.toLowerCase(DEFAULT_LOCALE)))),
     LOWER_ASCII(
         "lowerAscii",
         ImmutableSet.of(
@@ -165,6 +170,11 @@ public final class CelStringRuntimeLibrary implements CelLiteRuntimeLibrary {
         "trim",
         ImmutableSet.of(
             CelFunctionBinding.from("string_trim", String.class, CelStringRuntimeLibrary::trim))),
+    UPPER(
+        "upper",
+        ImmutableSet.of(
+            CelFunctionBinding.from(
+                "string_upper", String.class, s -> s.toUpperCase(DEFAULT_LOCALE)))),
     UPPER_ASCII(
         "upperAscii",
         ImmutableSet.of(
